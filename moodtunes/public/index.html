@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MoodTunes - Music for Every Mood</title>
+    <link rel="stylesheet" href="./style.css">
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@4.3.0/fonts/remixicon.css" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <div class="logo-section">
+                    <div class="logo">
+                        <i class="fas fa-music"></i>
+                        <h1 class="logo-text">MoodTunes</h1>
+                    </div>
+                    <p class="tagline">Music for Every Mood</p>
+                </div>
+                <div class="header-actions">
+                    <div class="search-container">
+                        <input type="text" class="search-input" placeholder="Search songs, artists, playlists..." id="searchInput">
+                        <div class="search-results" id="searchResults"></div>
+                    </div>
+                    <button class="profile-btn" onclick="window.location.href='login.html'" id="authButton">
+                        <i class="fas fa-user"></i>
+                        <span>Login</span>
+                    </button>
+                </div>
+            </div>
+        </header>
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Sidebar Navigation -->
+            <aside class="sidebar">
+                <nav class="nav-menu">
+                    <div class="nav-section">
+                        <h3 class="nav-title">Browse</h3>
+                        <a href="#" class="nav-item active">
+                            <i class="fas fa-home"></i>
+                            <span>Home</span>
+                        </a>
+                        <a href="#" class="nav-item">
+                            <i class="fas fa-search"></i>
+                            <span>Discover</span>
+                        </a>
+                        <a href="#" class="nav-item">
+                            <i class="fas fa-list"></i>
+                            <span>Playlists</span>
+                        </a>
+                    </div>
+                    
+                    <div class="nav-section">
+                        <h3 class="nav-title">Mood Library</h3>
+                        <a href="./happy.html" class="nav-item mood-item">
+                            <i class="fas fa-smile" style="color: #ffd700;"></i>
+                            <span>Happy</span>
+                        </a>
+                        <a href="./love.html" class="nav-item mood-item">
+                            <i class="fas fa-heart" style="color: #ff69b4;"></i>
+                            <span>Love</span>
+                        </a>
+                        <a href="#" class="nav-item mood-item">
+                            <i class="fas fa-cloud-rain" style="color: #87ceeb;"></i>
+                            <span>Sad</span>
+                        </a>
+                        <a href="#" class="nav-item mood-item">
+                            <i class="fas fa-meh" style="color: #ddd;"></i>
+                            <span>Neutral</span>
+                        </a>
+                    </div>
+                </nav>
+                
+                <!-- AI Mood Detection -->
+                <div class="mood-detector">
+                    <div class="detector-header">
+                        <i class="fas fa-robot"></i>
+                        <h3>AI Mood Detection</h3>
+                    </div>
+                    <p class="detector-subtitle">Let AI detect your mood and suggest perfect music</p>
+                    
+                    <button class="camera-btn" id="cameraButton">
+                        <i class="fas fa-camera"></i>
+                        <span>Start Detection</span>
+                    </button>
+                    
+                    <div class="camera-modal" id="cameraModal">
+                        <div class="camera-content">
+                            <div class="camera-header">
+                                <h3>Mood Detection</h3>
+                                <button class="close-btn" id="closeCamera">
+                                    <i class="fas fa-times"></i>
+                                </button>
+                            </div>
+                            <div class="camera-video-container">
+                                <video id="camera-video" autoplay playsinline></video>
+                                <div class="camera-overlay">
+                                    <div class="detection-frame"></div>
+                                </div>
+                            </div>
+                            <div class="camera-controls">
+                                <button class="capture-btn" id="captureFrame">
+                                    <i class="fas fa-camera"></i>
+                                    <span>Detect Mood</span>
+                                </button>
+                            </div>
+                            <div class="emotion-result" id="emotionResult">
+                                <p>Position your face in the frame and click "Detect Mood"</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </aside>
+            
+            <!-- Content Area -->
+            <div class="content-area">
+                <!-- Hero Section -->
+                <section class="hero-section">
+                    <div class="hero-content">
+                        <h1 class="hero-title">Discover Music for Every Mood</h1>
+                        <p class="hero-subtitle">Let our AI analyze your emotions and curate the perfect playlist just for you</p>
+                        <div class="hero-actions">
+                            <button class="cta-btn primary">
+                                <i class="fas fa-play"></i>
+                                Start Listening
+                            </button>
+                            <button class="cta-btn secondary" onclick="document.getElementById('cameraButton').click()">
+                                <i class="fas fa-robot"></i>
+                                AI Mood Detection
+                            </button>
+                        </div>
+                    </div>
+                    <div class="hero-visual">
+                        <div class="music-waves">
+                            <div class="wave"></div>
+                            <div class="wave"></div>
+                            <div class="wave"></div>
+                            <div class="wave"></div>
+                            <div class="wave"></div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Featured Playlists -->
+                <section class="content-section">
+                    <div class="section-header">
+                        <h2 class="section-title">
+                            <i class="fas fa-fire"></i>
+                            Featured Playlists
+                        </h2>
+                        <button class="see-all-btn">See All</button>
+                    </div>
+                    <div class="playlist-grid">
+                        <div class="playlist-card">
+                            <div class="playlist-image">
+                                <img src="https://images.unsplash.com/photo-1577695184496-f87ebc9b6072?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8NHx8c3VtbWVyJTIwdmliZXN8ZW58MHx8MHx8fDA%3D" alt="Summer Vibes">
+                                <div class="play-overlay">
+                                    <button class="play-btn">
+                                        <i class="fas fa-play"></i>
+                                    </button>
+                                </div>
+                            </div>
+                            <div class="playlist-info">
+                                <h3>Summer Vibes</h3>
+                                <p>Various Artists • 45 songs</p>
+                                <div class="playlist-stats">
+                                    <span><i class="fas fa-heart"></i> 2.3k</span>
+                                    <span><i class="fas fa-play"></i> 12k</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="playlist-card">
+                            <div class="playlist-image">
+                                <img src="https://images.unsplash.com/photo-1630713815198-17ff8a8a7103?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MXx8Y2hpbGwlMjBiZWF0c3xlbnwwfHwwfHx8MA%3D%3D" alt="Chill Beats">
+                                <div class="play-overlay">
+                                    <button class="play-btn">
+                                        <i class="fas fa-play"></i>
+                                    </button>
+                                </div>
+                            </div>
+                            <div class="playlist-info">
+                                <h3>Chill Beats</h3>
+                                <p>Lo-Fi Collective • 67 songs</p>
+                                <div class="playlist-stats">
+                                    <span><i class="fas fa-heart"></i> 5.1k</span>
+                                    <span><i class="fas fa-play"></i> 28k</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="playlist-card">
+                            <div class="playlist-image">
+                                <img src="https://images.unsplash.com/photo-1526506118085-60ce8714f8c5?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8NHx8d29ya291dCUyMG1peHxlbnwwfHwwfHx8MA%3D%3D" alt="Workout Mix">
+                                <div class="play-overlay">
+                                    <button class="play-btn">
+                                        <i class="fas fa-play"></i>
+                                    </button>
+                                </div>
+                            </div>
+                            <div class="playlist-info">
+                                <h3>Workout Mix</h3>
+                                <p>Fitness Jams • 38 songs</p>
+                                <div class="playlist-stats">
+                                    <span><i class="fas fa-heart"></i> 1.8k</span>
+                                    <span><i class="fas fa-play"></i> 9.2k</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="playlist-card">
+                            <div class="playlist-image">
+                                <img src="https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8M3x8bXVzaWN8ZW58MHx8MHx8fDA%3D" alt="Focus Flow">
+                                <div class="play-overlay">
+                                    <button class="play-btn">
+                                        <i class="fas fa-play"></i>
+                                    </button>
+                                </div>
+                            </div>
+                            <div class="playlist-info">
+                                <h3>Focus Flow</h3>
+                                <p>Study Tunes • 52 songs</p>
+                                <div class="playlist-stats">
+                                    <span><i class="fas fa-heart"></i> 3.7k</span>
+                                    <span><i class="fas fa-play"></i> 15k</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+                <!-- Trending Now -->
+                <section class="content-section">
+                    <div class="section-header">
+                        <h2 class="section-title">
+                            <i class="fas fa-trending-up"></i>
+                            Trending Now
+                        </h2>
+                        <button class="see-all-btn">See All</button>
+                    </div>
+                    <div class="trending-grid">
+                        <div class="track-card">
+                            <div class="track-image">
+                                <img src="https://images.unsplash.com/photo-1518351004844-2eae75c25577?q=80&w=2236&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="Neon Dreams">
+                                <div class="track-play-btn">
+                                    <i class="fas fa-play"></i>
+                                </div>
+                            </div>
+                            <div class="track-info">
+                                <h4>Neon Dreams</h4>
+                                <p>Synthwave Band</p>
+                                <div class="track-stats">
+                                    <span class="duration">3:42</span>
+                                    <span class="plays">1.2M plays</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="track-card">
+                            <div class="track-image">
+                                <img src="https://images.unsplash.com/photo-1594937391335-e25ef9b03186?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTh8fGFjb3VzdGljJTIwc2Vzc2lvbnN8ZW58MHx8MHx8fDA%3D" alt="Acoustic Sessions">
+                                <div class="track-play-btn">
+                                    <i class="fas fa-play"></i>
+                                </div>
+                            </div>
+                            <div class="track-info">
+                                <h4>Acoustic Sessions</h4>
+                                <p>Indie Collective</p>
+                                <div class="track-stats">
+                                    <span class="duration">4:15</span>
+                                    <span class="plays">890K plays</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="track-card">
+                            <div class="track-image">
+                                <img src="https://images.unsplash.com/photo-1533464826937-8876cc53ab92?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Mjd8fGVsZWN0cmljJTIwcHVsc2UlMjBzb25nfGVufDB8fDB8fHww" alt="Electric Pulse">
+                                <div class="track-play-btn">
+                                    <i class="fas fa-play"></i>
+                                </div>
+                            </div>
+                            <div class="track-info">
+                                <h4>Electric Pulse</h4>
+                                <p>EDM Masters</p>
+                                <div class="track-stats">
+                                    <span class="duration">5:28</span>
+                                    <span class="plays">2.1M plays</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Mood Based Recommendations -->
+                <section class="content-section">
+                    <div class="section-header">
+                        <h2 class="section-title">
+                            <i class="fas fa-heart"></i>
+                            Your Mood Mixes
+                        </h2>
+                        <button class="see-all-btn">See All</button>
+                    </div>
+                    <div class="mood-mixes-grid">
+                        <div class="mood-mix-card">
+                            <div class="mood-gradient happy-gradient"></div>
+                            <div class="mood-content">
+                                <i class="fas fa-smile mood-icon"></i>
+                                <h3>Happy Vibes</h3>
+                                <p>Uplifting songs to brighten your day</p>
+                                <button class="mood-play-btn">Play Mix</button>
+                            </div>
+                        </div>
+                        <div class="mood-mix-card">
+                            <div class="mood-gradient love-gradient"></div>
+                            <div class="mood-content">
+                                <i class="fas fa-heart mood-icon"></i>
+                                <h3>Love Songs</h3>
+                                <p>Romantic melodies for special moments</p>
+                                <button class="mood-play-btn">Play Mix</button>
+                            </div>
+                        </div>
+                        <div class="mood-mix-card">
+                            <div class="mood-gradient chill-gradient"></div>
+                            <div class="mood-content">
+                                <i class="fas fa-leaf mood-icon"></i>
+                                <h3>Chill Out</h3>
+                                <p>Relaxing tunes for peaceful times</p>
+                                <button class="mood-play-btn">Play Mix</button>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </main>
+
+        <!-- Enhanced Music Player -->
+        <footer class="music-player">
+            <div class="player-content">
+                <!-- Currently Playing Info -->
+                <div class="now-playing">
+                    <div class="album-art">
+                        <img id="currentAlbumArt" src="https://via.placeholder.com/60x60/333/fff?text=♪" alt="Album Art">
+                        <div class="play-indicator">
+                            <div class="wave-animation">
+                                <span></span><span></span><span></span><span></span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="track-details">
+                        <h4 id="songTitle">Select a song</h4>
+                        <p id="artistName">Artist Name</p>
+                    </div>
+                    <button class="favorite-btn" id="favoriteBtn">
+                        <i class="far fa-heart"></i>
+                    </button>
+                </div>
+
+                <!-- Player Controls -->
+                <div class="player-controls">
+                    <div class="control-buttons">
+                        <button class="control-btn" id="shuffleBtn" title="Shuffle">
+                            <i class="fas fa-random"></i>
+                        </button>
+                        <button class="control-btn" id="prevBtn" title="Previous">
+                            <i class="fas fa-step-backward"></i>
+                        </button>
+                        <button class="play-pause-btn" id="playPauseBtn" title="Play/Pause">
+                            <i class="fas fa-play"></i>
+                        </button>
+                        <button class="control-btn" id="nextBtn" title="Next">
+                            <i class="fas fa-step-forward"></i>
+                        </button>
+                        <button class="control-btn" id="repeatBtn" title="Repeat">
+                            <i class="fas fa-redo"></i>
+                        </button>
+                    </div>
+                    <div class="progress-section">
+                        <span id="currentTime" class="time">0:00</span>
+                        <div class="progress-container">
+                            <input type="range" id="progressBar" class="progress-bar" value="0" max="100">
+                            <div class="progress-fill"></div>
+                        </div>
+                        <span id="durationTime" class="time">0:00</span>
+                    </div>
+                </div>
+
+                <!-- Volume and Additional Controls -->
+                <div class="extra-controls">
+                    <button class="control-btn" id="queueBtn" title="Queue">
+                        <i class="fas fa-list"></i>
+                    </button>
+                    <div class="volume-control">
+                        <button class="control-btn" id="volumeBtn" title="Volume">
+                            <i class="fas fa-volume-up"></i>
+                        </button>
+                        <input type="range" id="volumeBar" class="volume-bar" value="70" max="100">
+                    </div>
+                    <button class="control-btn" id="fullscreenBtn" title="Full Screen">
+                        <i class="fas fa-expand"></i>
+                    </button>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Loading Screen -->
+    <div id="loadingScreen" class="loading-screen" style="display: none;">
+        <div class="loader">
+            <div class="music-note">
+                <i class="fas fa-music"></i>
+            </div>
+            <div class="loading-text">
+                <h3>Loading MoodTunes...</h3>
+                <p>Preparing your musical journey</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notifications -->
+    <div id="toastContainer" class="toast-container"></div>
+
+</body>
+<script src="script.js"></script>
+</html>

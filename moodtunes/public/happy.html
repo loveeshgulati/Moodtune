@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MoodTunes - Happy Vibes</title>
+    <link rel="stylesheet" href="./style.css">
+    <link rel="stylesheet" href="./happy_style.css">
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@4.3.0/fonts/remixicon.css" rel="stylesheet"/>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <div class="logo-section">
+                    <div class="logo">
+                        <i class="fas fa-music"></i>
+                        <h1 class="logo-text">MoodTunes</h1>
+                    </div>
+                    <p class="tagline">Happy Vibes Collection</p>
+                </div>
+                <div class="header-actions">
+                    <button class="back-btn" onclick="window.location.href='./index.html'" title="Back to Home">
+                        <i class="fas fa-arrow-left"></i>
+                        <span>Home</span>
+                    </button>
+                    <button class="profile-btn" onclick="window.location.href='login.html'" id="authButton">
+                        <i class="fas fa-user"></i>
+                        <span>Login</span>
+                    </button>
+                </div>
+            </div>
+        </header>
+        
+        <!-- Main Content -->
+        <main class="main-content mood-page">
+            <!-- Hero Section -->
+            <section class="mood-hero">
+                <div class="mood-hero-content">
+                    <div class="mood-icon-large">
+                        <i class="fas fa-smile" style="color: #ffd700;"></i>
+                    </div>
+                    <h1 class="mood-title">Happy Vibes</h1>
+                    <p class="mood-subtitle">Uplifting songs to brighten your day and boost your mood</p>
+                    <div class="mood-stats">
+                        <div class="stat">
+                            <span class="stat-number">45</span>
+                            <span class="stat-label">Songs</span>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-number">2.5k</span>
+                            <span class="stat-label">Plays</span>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-number">98%</span>
+                            <span class="stat-label">Match</span>
+                        </div>
+                    </div>
+                    <button class="play-all-btn" id="playAllBtn">
+                        <i class="fas fa-play"></i>
+                        <span>Play All</span>
+                    </button>
+                </div>
+            </section>
+
+            <!-- Songs Section -->
+            <section class="songs-section">
+                <div class="section-header">
+                    <h2 class="section-title">
+                        <i class="fas fa-music"></i>
+                        Happy Songs Collection
+                    </h2>
+                    <div class="view-options">
+                        <button class="view-btn active" data-view="grid">
+                            <i class="fas fa-th-large"></i>
+                        </button>
+                        <button class="view-btn" data-view="list">
+                            <i class="fas fa-list"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="song-grid" id="songGrid">
+                    <div class="song-card" data-title="Matak Chalungi" data-artist="Bollywood" data-duration="3:45">
+                        <div class="song-image">
+                            <img src="https://www.pagalworld.com.tw/siteuploads/thumb/sft19/9100_4.jpg" alt="Matak Chalungi">
+                            <div class="play-overlay">
+                                <button class="play-btn">
+                                    <i class="fas fa-play"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="song-info">
+                            <h3>Matak Chalungi</h3>
+                            <p>Bollywood Hits</p>
+                            <div class="song-stats">
+                                <span><i class="fas fa-clock"></i> 3:45</span>
+                                <span><i class="fas fa-heart"></i> 1.2k</span>
+                            </div>
+                        </div>
+                        <button class="song-menu-btn">
+                            <i class="fas fa-ellipsis-v"></i>
+                        </button>
+                    </div>
+                    
+                    <div class="song-card" data-title="Lungi Dance" data-artist="Yo Yo Honey Singh" data-duration="4:12">
+                        <div class="song-image">
+                            <img src="https://raag.fm/image/250/1142633/Lungi_Dance_Yo_Yo_Honey_Singh.jpg" alt="Lungi Dance">
+                            <div class="play-overlay">
+                                <button class="play-btn">
+                                    <i class="fas fa-play"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="song-info">
+                            <h3>Lungi Dance</h3>
+                            <p>Yo Yo Honey Singh</p>
+                            <div class="song-stats">
+                                <span><i class="fas fa-clock"></i> 4:12</span>
+                                <span><i class="fas fa-heart"></i> 2.8k</span>
+                            </div>
+                        </div>
+                        <button class="song-menu-btn">
+                            <i class="fas fa-ellipsis-v"></i>
+                        </button>
+                    </div>
+                    
+                    <div class="song-card" data-title="THM 8" data-artist="Haryanvi Hits" data-duration="3:28">
+                        <div class="song-image">
+                            <img src="https://mr-jat.in/siteuploads/generaltheme/thumb/files/sft6/2591/2591-2.webp" alt="THM 8">
+                            <div class="play-overlay">
+                                <button class="play-btn">
+                                    <i class="fas fa-play"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="song-info">
+                            <h3>THM 8</h3>
+                            <p>Haryanvi Hits</p>
+                            <div class="song-stats">
+                                <span><i class="fas fa-clock"></i> 3:28</span>
+                                <span><i class="fas fa-heart"></i> 950</span>
+                            </div>
+                        </div>
+                        <button class="song-menu-btn">
+                            <i class="fas fa-ellipsis-v"></i>
+                        </button>
+                    </div>
+                    
+                    <div class="song-card" data-title="Senorita" data-artist="Zindagi Na Milegi Dobara" data-duration="4:35">
+                        <div class="song-image">
+                            <img src="https://hindi3.djpunjab.app/cover/9iJQFAkObH3cBWFHgDsSvw==/zindagi-na-milegi-dobara-cover-image.webp" alt="Senorita">
+                            <div class="play-overlay">
+                                <button class="play-btn">
+                                    <i class="fas fa-play"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="song-info">
+                            <h3>Senorita</h3>
+                            <p>Zindagi Na Milegi Dobara</p>
+                            <div class="song-stats">
+                                <span><i class="fas fa-clock"></i> 4:35</span>
+                                <span><i class="fas fa-heart"></i> 3.1k</span>
+                            </div>
+                        </div>
+                        <button class="song-menu-btn">
+                            <i class="fas fa-ellipsis-v"></i>
+                        </button>
+                    </div>
+                    
+                    <div class="song-card" data-title="Happy Beats" data-artist="Various Artists" data-duration="3:52">
+                        <div class="song-image">
+                            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTtugyGAr6l0alYjJvt05NMF8_R4YSWdPcIrQ&s" alt="Happy Beats">
+                            <div class="play-overlay">
+                                <button class="play-btn">
+                                    <i class="fas fa-play"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="song-info">
+                            <h3>Happy Beats</h3>
+                            <p>Various Artists</p>
+                            <div class="song-stats">
+                                <span><i class="fas fa-clock"></i> 3:52</span>
+                                <span><i class="fas fa-heart"></i> 1.7k</span>
+                            </div>
+                        </div>
+                        <button class="song-menu-btn">
+                            <i class="fas fa-ellipsis-v"></i>
+                        </button>
+                    </div>
+                    
+                    <div class="song-card" data-title="Feelin' Good" data-artist="Jazz Collection" data-duration="4:18">
+                        <div class="song-image">
+                            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRHG-rG093jJDgJwohb9HKcy9P7mhwE9xZ5sQ&s" alt="Feelin' Good">
+                            <div class="play-overlay">
+                                <button class="play-btn">
+                                    <i class="fas fa-play"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="song-info">
+                            <h3>Feelin' Good</h3>
+                            <p>Jazz Collection</p>
+                            <div class="song-stats">
+                                <span><i class="fas fa-clock"></i> 4:18</span>
+                                <span><i class="fas fa-heart"></i> 2.2k</span>
+                            </div>
+                        </div>
+                        <button class="song-menu-btn">
+                            <i class="fas fa-ellipsis-v"></i>
+                        </button>
+                    </div>
+                    
+                    <div class="song-card" data-title="Happy Jazz" data-artist="Upbeat Jazz" data-duration="5:03">
+                        <div class="song-image">
+                            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRhMwPxCPXlLo77sCgs-3TELSykTaSqS4CvaQ&s" alt="Happy Jazz">
+                            <div class="play-overlay">
+                                <button class="play-btn">
+                                    <i class="fas fa-play"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="song-info">
+                            <h3>Happy Jazz</h3>
+                            <p>Upbeat Jazz</p>
+                            <div class="song-stats">
+                                <span><i class="fas fa-clock"></i> 5:03</span>
+                                <span><i class="fas fa-heart"></i> 1.5k</span>
+                            </div>
+                        </div>
+                        <button class="song-menu-btn">
+                            <i class="fas fa-ellipsis-v"></i>
+                        </button>
+                    </div>
+                </div>
+            </section>
+        </div>
+        </main>
+
+        <!-- Enhanced Music Player -->
+        <footer class="music-player">
+            <div class="player-content">
+                <!-- Currently Playing Info -->
+                <div class="now-playing">
+                    <div class="album-art">
+                        <img id="currentAlbumArt" src="https://via.placeholder.com/60x60/ffd700/fff?text=♪" alt="Album Art">
+                        <div class="play-indicator">
+                            <div class="wave-animation">
+                                <span></span><span></span><span></span><span></span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="track-details">
+                        <h4 id="songTitle">Select a happy song</h4>
+                        <p id="artistName">Artist Name</p>
+                    </div>
+                    <button class="favorite-btn" id="favoriteBtn">
+                        <i class="far fa-heart"></i>
+                    </button>
+                </div>
+
+                <!-- Player Controls -->
+                <div class="player-controls">
+                    <div class="control-buttons">
+                        <button class="control-btn" id="shuffleBtn" title="Shuffle">
+                            <i class="fas fa-random"></i>
+                        </button>
+                        <button class="control-btn" id="prevBtn" title="Previous">
+                            <i class="fas fa-step-backward"></i>
+                        </button>
+                        <button class="play-pause-btn" id="playPauseBtn" title="Play/Pause">
+                            <i class="fas fa-play"></i>
+                        </button>
+                        <button class="control-btn" id="nextBtn" title="Next">
+                            <i class="fas fa-step-forward"></i>
+                        </button>
+                        <button class="control-btn" id="repeatBtn" title="Repeat">
+                            <i class="fas fa-redo"></i>
+                        </button>
+                    </div>
+                    <div class="progress-section">
+                        <span id="currentTime" class="time">0:00</span>
+                        <div class="progress-container">
+                            <input type="range" id="progressBar" class="progress-bar" value="0" max="100">
+                            <div class="progress-fill"></div>
+                        </div>
+                        <span id="durationTime" class="time">0:00</span>
+                    </div>
+                </div>
+
+                <!-- Volume and Additional Controls -->
+                <div class="extra-controls">
+                    <button class="control-btn" id="queueBtn" title="Queue">
+                        <i class="fas fa-list"></i>
+                    </button>
+                    <div class="volume-control">
+                        <button class="control-btn" id="volumeBtn" title="Volume">
+                            <i class="fas fa-volume-up"></i>
+                        </button>
+                        <input type="range" id="volumeBar" class="volume-bar" value="70" max="100">
+                    </div>
+                    <button class="control-btn" id="fullscreenBtn" title="Full Screen">
+                        <i class="fas fa-expand"></i>
+                    </button>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Toast Notifications -->
+    <div id="toastContainer" class="toast-container"></div>
+
+    <script src="./script.js"></script>
+    <script src="./happy_script.js"></script>
+</body>
+</html>
